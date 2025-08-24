@@ -10,6 +10,13 @@ class CountRecords(MacroSpec):
     projectName: str = "DatabricksSqlBasics"
     category: str = "Transform"
     minNumOfInputPorts: int = 1
+    supportedProviderTypes: list[ProviderTypeEnum] = [
+        ProviderTypeEnum.BigQuery
+        # ProviderTypeEnum.Snowflake,
+        # ProviderTypeEnum.Databricks,
+        # ProviderTypeEnum.Trino,
+        # ProviderTypeEnum.Redshift
+    ]
 
     @dataclass(frozen=True)
     class CountRecordsProperties(MacroProperties):
